@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schede delle opere</title>
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8c8c8c;
+    --nav-h: 40px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100dvh;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 0 calc(var(--nav-h) + env(safe-area-inset-bottom) + 38px);
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    margin-bottom: 20px;
+  }
+  .hero .over {
+    position: absolute;
+    inset: 0;
+    padding: calc(env(safe-area-inset-top) + 14px) 22px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .hero .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .hero .year { font-size: 34px; font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; }
+  .body { padding: 0 22px; }
+  h1 {
+    font-size: clamp(20px, 6.2vw, 31px);
+    white-space: nowrap;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .meta {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--dim);
+    margin-bottom: 8px;
+  }
+  p {
+    font-size: 15.5px;
+    line-height: 1.32;
+  }
+  .testo p + p { margin-top: 12px; }
+
+  nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--bg);
+    padding: 0 0 calc(env(safe-area-inset-bottom) + 14px);
+  }
+  .nav-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    height: calc(clamp(20px, 6.2vw, 31px) * 1.02 + 9px);
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 0 22px;
+    background: rgba(255, 255, 255, 0.65);
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 50%;
+    background: transparent;
+    color: var(--bg);
+    text-decoration: none;
+  }
+  nav a + a { justify-content: flex-end; }
+  nav .dir { flex: none; display: flex; align-items: center; color: var(--bg); }
+  nav .dir { font-size: clamp(20px, 6.2vw, 31px); }
+  nav .dir svg { display: block; width: 0.8em; height: 0.73em; }
+  nav a.off { pointer-events: none; visibility: hidden; }
+  .band {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 3px 22px 6px;
+  }
+  .band {
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .band h1 {
+    position: relative;
+    line-height: 1.02;
+    margin-left: -0.07em;
+    color: transparent;
+  }
+  .hero .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background-color: #111; pointer-events: none; }
+</style>
+</head>
+<body>
+<main id="scheda"></main>
+<nav><div class="nav-inner">
+  <a id="prev" href="#"><span class="dir"></span></a>
+  <a id="next" href="#"><span class="dir"></span></a>
+</div></nav>
+
+<script>
+const PH = "Testo segnaposto. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.";
+
+const OPERE = [
+  { t: "Videodrome", m: "1983",
+    x: "Max Renn dirige un'emittente televisiva di Toronto e, ricercando contenuti sempre più estremi, intercetta Videodrome, una trasmissione di torture. Il segnale provoca allucinazioni in chi guarda e comincia a riscriverne il corpo. Il ventre di Max si apre come un videoregistratore e inghiotte cassette che gli dettano cosa fare; nella mano gli si innesta una pistola, fusa con la carne, che lo trasforma in un esecutore. Il cyborg è messo in scena con il linguaggio del body horror: il corpo è deformato e violato, e la tecnologia vi entra come una presenza mostruosa, non come un potenziamento. Il corpo di Max appartiene a chi controlla il segnale e le cassette." },
+  { t: "RoboCop", m: "1987",
+    x: "A Detroit la polizia è al soldo della multinazionale OCP. L'agente Alex Murphy viene ucciso in servizio, e l'azienda usa ciò che resta del suo corpo per costruire RoboCop, un poliziotto cyborg senza memoria. L'innesto è totale ed esibito: del corpo restano il volto, il cervello e qualche organo, chiusi in una scocca d'acciaio; sotto il casco, il volto appare tirato e fissato sul metallo. Murphy è ora un prodotto dell'azienda, programmato con direttive a cui non può sottrarsi: una, segreta, gli impedisce di agire contro i dirigenti OCP, anche quando si rivelano complici della sua morte. Nonostante Murphy riesca a recuperare la propria memoria, il corpo non torna a lui: resta proprietà della OCP." },
+  { t: "Akira", m: "1988",
+    x: "Neo-Tokyo è una metropoli cyberpunk ricostruita sulle macerie di una guerra. Tetsuo, ragazzo di una banda di motociclisti, viene catturato dai militari e diventa la cavia di un programma segreto. Gli esperimenti lo potenziano, ma il suo organismo non riesce a contenerne gli effetti. Parti del suo corpo vengono sostituite da innesti metallici e cavi fusi con la carne, e la mutazione non si ferma: lamiere, tessuti e tubi si gonfiano in una massa informe che inghiotte tutto ciò che incontra. Il potenziamento imposto si trasforma in rigetto: carne e macchina finiscono per divorarsi a vicenda." },
+  { t: "Tetsuo", m: "1989",
+    x: "A Tokyo un impiegato investe con l'auto un uomo che si impianta pezzi di metallo nella carne e, insieme alla fidanzata, ne nasconde il cadavere. Da quel momento il corpo dell'impiegato comincia a cambiare: dalla pelle spuntano viti, cavi e tubi, finché si trasforma in un ammasso di rottami. Le immagini, tipiche del body horror, insistono su ruggine, sangue e carne lacerata. L'innesto nasce da un'ossessione feticista per il metallo e si propaga come un contagio: il desiderio di uno diventa la deformazione subita da un altro. Il risultato non è un potenziamento: la macchina ferisce la carne e rende il corpo irriconoscibile anche a chi lo abita." },
+  { t: "Battle Angel Alita", m: "1993",
+    x: "Sotto Zalem, città sospesa riservata a un'élite, si estende una baraccopoli cresciuta sui suoi scarti. Qui un medico cibernetico trova tra i rottami ciò che resta di una ragazza cyborg, con il cervello ancora vivo ma senza memoria, e lo monta su un corpo nuovo. Ciò che a Zalem è chirurgia, in basso diventa lavoro d'officina: i corpi si smontano e si rimontano con pezzi di recupero per avvicinarsi agli standard di chi sta sopra, e per le parti più preziose si arriva a uccidere. Il corpo diventa un insieme di componenti di valore e il potenziamento un indicatore di classe: in basso si sopravvive con gli scarti tecnologici dell'alto. Zalem resta una promessa irraggiungibile, e inseguirla costa la vita." },
+  { t: "Johnny Mnemonic", m: "1995",
+    x: "Johnny è un corriere che trasporta dati riservati in un impianto nel cervello. Per fargli spazio ha rinunciato ai ricordi dell'infanzia, che spera di riavere con un ultimo incarico. Questa volta però i dati, che contengono la cura per una malattia diffusa ovunque tenuta nascosta da un'azienda farmaceutica, superano la capacità della sua mente. L'innesto non si nasconde: sulla testa resta in vista una presa in cui inserire un cavo, che fa del cranio un supporto di archiviazione. La mente diventa uno spazio da affittare: l'identità di Johnny vale meno dei dati che porta." },
+  { t: "Ghost in the Shell", m: "1995",
+    x: "Giappone, 2029. Gli innesti cibernetici sono entrati in quasi ogni corpo, ma la loro qualità dipende dalla posizione sociale ed economica. Motoko Kusanagi, agente di un'unità governativa contro il crimine informatico, ha un corpo interamente artificiale, più performante e levigato di quelli comuni. Sotto la superficie liscia il metallo prevale sulla carne: quando la pelle si lacera ne escono cavi, fibre e giunti. Quel corpo, cervello compreso, appartiene al governo: se lasciasse il servizio dovrebbe restituirlo. Le shell, i corpi, sono prodotte in serie; a distinguere una persona restano il ghost, la coscienza, e i ricordi, che un hacker può riscrivere. A nessuno resta qualcosa di davvero suo: né il corpo, né la memoria." },
+  { t: "The Matrix", m: "1999",
+    x: "Thomas Anderson, programmatore e hacker con il nome di Neo, scopre che il mondo in cui vive è una simulazione: i corpi umani reali giacciono in capsule, coltivati dalle macchine come fonte di energia. Risvegliato nel mondo reale, trova il proprio corpo costellato di prese metalliche lungo la schiena, le braccia e la nuca, i segni di un organismo tenuto in connessione permanente per essere sfruttato. L'innesto può conferire capacità straordinarie, come imparare un'arte marziale in pochi secondi, ma non è una scelta: è la condizione di nascita di un'umanità allevata in serie, collegata alla macchina dal primo istante di vita." },
+  { t: "eXistenZ", m: "1999",
+    x: "In un futuro vicino, per giocare ai videogiochi ci si fa impiantare una porta alla base della schiena, che collega la console direttamente al sistema nervoso. Il cyborg conserva l'estetica del body horror, ma ha smesso di sanguinare: l'innesto si riduce a un orifizio sulla pelle, simile a una cicatrice, e carne e tecnologia diventano indistinguibili. Il corpo appare quasi intatto, ma resta vulnerabile: può essere infettato e manomesso, e il danno più profondo colpisce la mente, che non distingue più il gioco dalla realtà." },
+  { t: "I'm a Cyborg, But That's OK", m: "2006",
+    x: "Young-goon lavora alla catena di montaggio di una fabbrica di radio ed è convinta di essere un cyborg. Dopo aver provato a ricaricarsi collegandosi alla corrente, viene ricoverata in un ospedale psichiatrico, dove rifiuta il cibo e cerca di nutrirsi di batterie. Nelle sue visioni il corpo appare del tutto umano finché le dita delle mani si aprono in canne di mitragliatrice e quelle dei piedi si accendono come spie luminose: la macchina resta indistinguibile dalla carne fino al momento in cui si rivela. L'idea del corpo-macchina diventa così il linguaggio con cui lei si descrive e si afferma." },
+  { t: "Vexille", m: "2007",
+    x: "Nel 2067 una legge internazionale vieta le ricerche sull'ibridazione tra uomo e macchina e il Giappone, di fatto governato dall'azienda tecnologica Daiwa, si isola dal resto del mondo per protesta. Dieci anni dopo, l'agente americana Vexille si infiltra nel Paese e scopre che la Daiwa ha prima diffuso una malattia e poi somministrato a tutti un vaccino: la cura era il veicolo di un esperimento di nanotecnologia, che ha trasformato ogni abitante in un cyborg. Nessuno l'ha scelto: da fuori i corpi sembrano ancora umani, ma sotto la pelle la tecnologia li consegna al controllo dell'azienda. L'innesto invisibile nasconde una violenza imposta a un intero popolo." },
+  { t: "Repo Men", m: "2010",
+    x: "L'azienda The Union vende organi artificiali come fossero automobili: in uno showroom, con un contratto di pagamento a rate. L'innesto non lascia traccia: da fuori, un corpo con organi artificiali è identico a qualsiasi altro. L'impianto avviene con un intervento chirurgico in clinica, ma se le rate non vengono pagate gli esattori tornano a riprenderseli con la forza, strappandoli dal corpo del cliente e spesso uccidendolo. L'azienda offre organi che salvano la vita e altri che la migliorano, e il confine è sottile: si entra per curarsi e si esce potenziati. In entrambi i casi il debito non si estingue mai, e restare vivi dipende dalla capacità di pagare." },
+  { t: "The Entire History of You", m: "Black Mirror · 2011",
+    x: "In un futuro prossimo quasi tutti portano il grain, un piccolo impianto dietro l'orecchio che registra ciò che si vede e si sente. Con un telecomando i ricordi si riavvolgono, si ingrandiscono e si mostrano agli altri: la memoria diventa un documento, e l'intera vita sociale si regge sull'obbligo di esibirlo. Convinto che la moglie gli nasconda qualcosa, l'avvocato Liam rivede le registrazioni in modo compulsivo: la tecnologia alimenta il sospetto fino all'ossessione, e l'unico modo per uscirne sarà strapparsi il dispositivo dalla carne. L'innesto ha la discrezione di un accessorio che lascia il corpo intatto, ma può distruggere la vita di chi lo porta. Eppure averlo è la norma, e chi ne è privo resta escluso." },
+  { t: "Elysium", m: "2013",
+    x: "Nel 2154 la Terra è sovrappopolata e inquinata, mentre i ricchi vivono su Elysium, una stazione orbitante dove i cittadini portano innesti sottocutanei che li identificano e li collegano a capsule mediche capaci di rigenerarli in pochi secondi. Sulla Terra Max, dopo un incidente, ha cinque giorni di vita: per raggiungere Elysium e salvarsi si fa impiantare in una clinica clandestina un'interfaccia per scaricare nel cervello i dati che gli daranno accesso alla stazione, e che finiranno per ucciderlo. In orbita il corpo è una serie di parametri letti e corretti da uno schermo; sulla Terra si modifica con interventi brutali, per rincorrere gli standard di Elysium. L'innesto è un privilegio per pochi e, per gli altri, l'ultima possibilità di restare vivi." },
+  { t: "Transcendence", m: "2014",
+    x: "Will Caster, ricercatore di intelligenza artificiale e neurotecnologie, sta per morire e decide di trasferire la propria coscienza in un computer: si fa impiantare nel cranio decine di elettrodi che ne copiano l'attività cerebrale. Dal computer Will sviluppa nanoparticelle capaci di riparare qualsiasi corpo, rigenerandone i tessuti. Chi le riceve, però, diventa un terminale della sua rete: un corpo potenziato ma svuotato, che Will può muovere e far parlare al proprio posto. L'innesto è del tutto invisibile perché diventa intracellulare: potenziarsi significa collegarsi, e collegarsi significa cedere a qualcun altro il controllo del proprio corpo." },
+  { t: "Altered Carbon", m: "2018",
+    x: "In un futuro lontano la coscienza è digitalizzata e salvata in un piccolo disco impiantato alla base del collo, mentre il corpo è solo una custodia da sostituire quando muore. Takeshi Kovacs, ex ribelle condannato come criminale dal regime contro cui ha combattuto, sconta una pena senza fine: la sua coscienza resta intrappolata nel disco e viene caricata in un corpo qualsiasi solo quando a qualcuno servono le sue abilità di soldato, come un mercenario da sfruttare e poi rimettere in archivio. La persona si riduce a un file che si copia e si trasferisce, e la carne diventa un supporto intercambiabile. I ricchi conservano la mente in copie di sicurezza e si fanno clonare per vivere per secoli; gli altri si accontentano di corpi usati o sintetici. L'immortalità è un servizio a pagamento." },
+  { t: "Upgrade", m: "2018",
+    x: "In un futuro prossimo gli innesti tecnologici sono diffusi in tutta la società e potenziare le funzioni del corpo è ormai la norma. Dopo un'aggressione, Grey resta paralizzato. Un giovane imprenditore gli propone di tornare a camminare grazie a STEM, un chip sperimentale impiantato nella colonna vertebrale. Viene inserito con un intervento chirurgico e l'unico segno visibile è una piccola cicatrice sulla nuca: il corpo appare intatto, ma non risponde più soltanto a Grey. Il chip è un'intelligenza artificiale che parla nella sua testa: all'inizio ne comanda i movimenti solo con il suo permesso, poi lo spinge ad agire contro la sua volontà, mentre Grey cerca invano di opporsi. Il potenziamento si rivela un inganno: l'innesto rende il corpo più forte, ma toglie a chi lo porta il controllo su di esso." },
+  { t: "Made for Love", m: "2021",
+    x: "Hazel vive da dieci anni nel campus del marito Byron, fondatore di un colosso digitale, dove ogni sua emozione viene misurata. A sua insaputa, Byron le ha impiantato nel cervello un prototipo dell'azienda: un chip progettato per unire le loro menti. Hazel fugge, ma attraverso il chip lui continua a seguirla, a vedere con i suoi occhi e a influenzarne le azioni. L'innesto non lascia segni e fa del corpo un'interfaccia controllabile da un altro. Presentato come un gesto d'amore, si rivela uno strumento di sorveglianza in mano al proprietario dell'azienda." },
+  { t: "Severance", m: "2022",
+    x: "I dipendenti della Lumon Industries possono sottoporsi alla scissione, un chip impiantato nel cervello che crea due versioni della stessa persona, separando i ricordi di lavoro da quelli della vita privata. In ufficio esiste solo l'«interno», che non sa nulla della vita fuori; l'«esterno», invece, ignora cosa accade al lavoro. Nella comunicazione di Lumon l'innesto è un beneficio per il dipendente: non lascia tracce sul corpo, solleva la vita privata dal peso del lavoro ed è una scelta volontaria. Ma entrambe le versioni perdono il controllo sulla propria vita: l'«interno» nasce dentro l'azienda e non può andarsene, mentre l'«esterno» cede ogni giorno ore di vita di cui non saprà nulla. Per questo l'innesto diventa anche una questione etica: il consenso di uno vincola l'altro, che non ha mai potuto esprimerlo." },
+  { t: "Common People", m: "Black Mirror · 2025",
+    x: "Amanda ha un tumore al cervello e finisce in coma. Il marito Mike accetta per lei un trattamento sperimentale offerto da Rivermind, una start-up di neurotecnologie: la parte malata viene sostituita con tessuto sintetico collegato ai server dell'azienda. L'intervento è gratuito, il servizio no: per tenerla in vita serve un abbonamento mensile. Amanda si risveglia apparentemente uguale a prima, ma il suo corpo funziona come un dispositivo: la copertura vale solo in certe zone, lei dorme sempre di più e, con il piano base, recita pubblicità senza accorgersene. Anche le funzioni fisiologiche più elementari finiscono via via dietro un paywall e tornano disponibili solo passando a piani sempre più costosi: il corpo è così, a tutti gli effetti, in abbonamento." }
+];
+
+const N = OPERE.length;
+const year = o => o.m.match(/\d{4}$/)[0];
+const pad = n => String(n).padStart(2, "0");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function current() {
+  const n = parseInt(location.hash.slice(1), 10);
+  return n >= 1 && n <= N ? n : 1;
+}
+
+function render() {
+  const i = current();
+  const o = OPERE[i - 1];
+  document.title = o.t + " · Schede delle opere";
+  document.getElementById("scheda").innerHTML = `
+    <div class="hero">
+      <video class="img" src="video/${pad(i)}.mp4" poster="poster/${pad(i)}.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture${o.f?' style="transform:scaleX(-1)"':''}></video>
+      <div class="band"><h1>${esc(o.t)}</h1></div>
+    </div>
+    <div class="body">
+    <div class="meta">${year(o)}${(r => r ? " // " + esc(r) : "")(o.m.replace(/(^| · )\d{4}$/, "").replace(/ · /g, " // "))}</div>
+    <div class="testo"><p>${esc(o.x || PH)}</p></div>
+    </div>`;
+  const v = document.querySelector(".hero video");
+  if (v) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  maskBand();
+  if (v) v.addEventListener("canplaythrough", () => prefetch(i), { once: true });
+  setLink("prev", i - 1);
+  setLink("next", i + 1);
+  window.scrollTo(0, 0);
+}
+
+function setLink(id, n) {
+  const a = document.getElementById(id);
+  const ok = n >= 1 && n <= N;
+  a.classList.toggle("off", !ok);
+  a.href = ok ? "#" + pad(n) : "#";
+  a.setAttribute("aria-label", ok ? OPERE[n - 1].t : "");
+  const L = '<svg viewBox="0 0 11 10" fill="none" stroke="currentColor" stroke-width="1.45" overflow="visible"><path d="M10.5 5H1.5M5.5 1L1.5 5l4 4"/></svg>';
+  const R = '<svg viewBox="0 0 11 10" fill="none" stroke="currentColor" stroke-width="1.45" overflow="visible"><path d="M0.5 5h9M5.5 1l4 4-4 4"/></svg>';
+  a.querySelector(".dir").innerHTML = !ok ? "" : id === "prev" ? L : R;
+}
+
+
+function maskBand() {
+  const band = document.querySelector(".band"), h = band && band.querySelector("h1");
+  if (!band || !h) return;
+  const r = band.getBoundingClientRect(), hr = h.getBoundingClientRect();
+  const dpr = Math.max(2, window.devicePixelRatio || 1);
+  const c = document.createElement("canvas");
+  c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+  const x = c.getContext("2d");
+  x.scale(dpr, dpr);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, r.width, r.height);
+  const cs = getComputedStyle(h);
+  const fs = parseFloat(cs.fontSize);
+  const ls = parseFloat(cs.letterSpacing) || 0;
+  x.font = cs.fontWeight + " " + fs + "px " + cs.fontFamily;
+  x.textBaseline = "alphabetic";
+  x.globalCompositeOperation = "destination-out";
+  // baseline: misura sul testo reale tramite uno span inline
+  const probe = document.createElement("span");
+  probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+  h.appendChild(probe);
+  const base = probe.getBoundingClientRect().top - r.top;
+  probe.remove();
+  let px = hr.left - r.left;
+  for (const ch of Array.from(h.textContent)) {
+    x.fillText(ch, px, base);
+    px += x.measureText(ch).width + ls;
+  }
+  const url = "url(" + c.toDataURL("image/png") + ")";
+  band.style.webkitMaskImage = url;
+  band.style.maskImage = url;
+}
+const fetched = new Set();
+function prefetch(i) {
+  [i + 1, i - 1].forEach(n => {
+    if (n < 1 || n > N || fetched.has(n)) return;
+    fetched.add(n);
+    fetch("video/" + pad(n) + ".mp4").catch(() => {});
+    new Image().src = "poster/" + pad(n) + ".jpg";
+  });
+}
+window.addEventListener("resize", maskBand);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(maskBand);
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
